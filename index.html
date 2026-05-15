@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>my-landing-site — Build beautiful websites in minutes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#ffffff;
+  --surface:#f8fafc;
+  --border:#e2e8f0;
+  --accent:#2563eb;
+  --accent2:#3b82f6;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --card:#ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif}
+
+nav{position:sticky;top:0;z-index:100;padding:1rem 5%;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-weight:800;font-size:1.2rem;color:var(--accent)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.88rem;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--text)}
+.nav-actions{display:flex;gap:0.75rem;align-items:center}
+.btn-ghost{color:var(--muted);font-size:0.85rem;text-decoration:none;font-weight:500;padding:0.5rem 1rem;border-radius:8px;transition:background 0.2s}
+.btn-ghost:hover{background:var(--surface)}
+.btn-cta{background:var(--accent);color:#fff;padding:0.6rem 1.4rem;border-radius:8px;font-size:0.85rem;font-weight:600;text-decoration:none;transition:opacity 0.2s}
+.btn-cta:hover{opacity:0.9}
+
+/* hero */
+.hero{padding:6rem 5% 5rem;text-align:center;max-width:900px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:#e0f2fe;color:var(--accent);padding:0.4rem 1rem;border-radius:100px;font-size:0.78rem;font-weight:600;margin-bottom:1.75rem}
+.hero-badge span{background:var(--accent);color:#fff;padding:0.1rem 0.6rem;border-radius:100px;font-size:0.7rem}
+h1{font-size:clamp(2.4rem,5vw,4rem);font-weight:800;line-height:1.1;letter-spacing:-0.03em;margin-bottom:1.25rem}
+h1 em{color:var(--accent);font-style:normal}
+.hero-sub{font-size:1.05rem;color:var(--muted);line-height:1.7;max-width:560px;margin:0 auto 2.5rem}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+.btn-large{padding:0.9rem 2.2rem;border-radius:10px;font-size:0.95rem;font-weight:700;text-decoration:none;transition:all 0.2s}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{opacity:0.9;transform:translateY(-1px)}
+.btn-outline{background:#fff;color:var(--text);border:1.5px solid var(--border)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.hero-note{font-size:0.78rem;color:var(--muted)}
+
+/* app preview */
+.preview-wrap{padding:0 5% 5rem;max-width:1100px;margin:0 auto}
+.preview-frame{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 24px 64px rgba(37,99,235,0.1)}
+.preview-bar{background:#fff;padding:0.75rem 1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.5rem}
+.pdot{width:10px;height:10px;border-radius:50%}
+.preview-url{flex:1;background:#f1f5f9;border-radius:6px;height:22px;margin:0 0.75rem;display:flex;align-items:center;padding:0 10px;font-size:0.7rem;color:var(--muted)}
+.preview-body{padding:2rem;display:grid;grid-template-columns:200px 1fr;gap:1.5rem;min-height:260px}
+.sidebar{background:#fff;border-radius:10px;border:1px solid var(--border);padding:1rem}
+.sb-item{padding:0.5rem 0.75rem;border-radius:6px;font-size:0.78rem;color:var(--muted);margin-bottom:0.25rem;cursor:pointer}
+.sb-item.active{background:#e0f2fe;color:var(--accent);font-weight:600}
+.main-area{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stat-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1rem}
+.stat-label{font-size:0.72rem;color:var(--muted);margin-bottom:4px}
+.stat-val{font-size:1.4rem;font-weight:800;color:var(--text)}
+.stat-change{font-size:0.7rem;color:#16a34a;margin-top:2px}
+.chart-card{grid-column:1/-1;background:#fff;border:1px solid var(--border);border-radius:10px;padding:1rem;height:80px;display:flex;align-items:flex-end;gap:6px}
+.bar{flex:1;border-radius:3px 3px 0 0;background:#dbeafe}
+.bar.hi{background:var(--accent)}
+
+/* logos */
+.logos{padding:3rem 5%;text-align:center;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.logos p{font-size:0.78rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem}
+.logo-row{display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;align-items:center}
+.logo-item{font-size:1rem;font-weight:700;color:#93c5fd;letter-spacing:-0.02em}
+
+/* features */
+.features{padding:6rem 5%;max-width:1100px;margin:0 auto}
+.features-header{text-align:center;margin-bottom:4rem}
+.section-badge{display:inline-block;background:#e0f2fe;color:var(--accent);padding:0.3rem 1rem;border-radius:100px;font-size:0.75rem;font-weight:600;margin-bottom:0.75rem}
+h2{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:0.75rem}
+.section-sub{font-size:0.95rem;color:var(--muted);max-width:500px;margin:0 auto}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.feat-card{padding:2rem;border:1px solid var(--border);border-radius:14px;transition:box-shadow 0.2s,border-color 0.2s}
+.feat-card:hover{border-color:var(--accent);box-shadow:0 0 0 4px rgba(37,99,235,0.06)}
+.feat-icon{width:44px;height:44px;background:#e0f2fe;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1.25rem}
+.feat-title{font-size:1rem;font-weight:700;margin-bottom:0.5rem}
+.feat-desc{font-size:0.83rem;color:var(--muted);line-height:1.7}
+
+/* pricing */
+.pricing{padding:6rem 5%;max-width:900px;margin:0 auto;text-align:center}
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;margin-top:3rem;text-align:left}
+.price-card{border:1px solid var(--border);border-radius:14px;padding:2rem;transition:border-color 0.2s}
+.price-card.featured{border:2px solid var(--accent);position:relative}
+.featured-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:0.7rem;font-weight:700;padding:0.25rem 0.9rem;border-radius:100px;white-space:nowrap}
+.plan-name{font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:0.75rem}
+.plan-price{font-size:2.2rem;font-weight:800;letter-spacing:-0.04em;margin-bottom:0.25rem}
+.plan-price span{font-size:0.95rem;font-weight:400;color:var(--muted)}
+.plan-desc{font-size:0.8rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.plan-features{list-style:none;margin-bottom:2rem}
+.plan-features li{font-size:0.83rem;padding:0.4rem 0;color:var(--muted);display:flex;gap:0.5rem}
+.plan-features li::before{content:'✓';color:var(--accent);font-weight:700;flex-shrink:0}
+.plan-btn{width:100%;padding:0.75rem;border-radius:8px;font-size:0.85rem;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:#fff;color:var(--text);transition:all 0.2s;font-family:'Plus Jakarta Sans',sans-serif}
+.plan-btn:hover{border-color:var(--accent);color:var(--accent)}
+.price-card.featured .plan-btn{background:var(--accent);border-color:var(--accent);color:#fff}
+.price-card.featured .plan-btn:hover{opacity:0.9}
+
+/* cta */
+.cta-section{padding:5rem 5%;text-align:center;background:var(--surface);border-top:1px solid var(--border)}
+.cta-section h2{margin-bottom:1rem}
+.cta-section p{font-size:0.95rem;color:var(--muted);margin-bottom:2rem}
+
+footer{padding:2rem 5%;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:var(--muted)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero-badge{animation:fadeUp 0.5s ease both}
+h1{animation:fadeUp 0.5s 0.1s ease both}
+.hero-sub{animation:fadeUp 0.5s 0.2s ease both}
+.hero-actions{animation:fadeUp 0.5s 0.3s ease both}
+
+@media(max-width:768px){
+  nav{padding:1rem}
+  .nav-links{display:none}
+  .hero{padding:4rem 5% 3rem}
+  .features-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .preview-body{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .main-area{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:0.5rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">my-landing-site</div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#docs">Docs</a></li>
+    <li><a href="#blog">Blog</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#" class="btn-ghost">Sign in</a>
+    <a href="#" class="btn-cta">Start for free</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge"><span>Hot</span> Latest update 2.1</div>
+  <h1>Build beautiful<br><em>landing pages</em><br>in minutes, not days.</h1>
+  <p class="hero-sub">my-landing-site gives you drag-and-drop page builder with stunning templates. Create high-converting pages that work on any device.</p>
+  <div class="hero-actions">
+    <a href="#" class="btn-large btn-accent">Get Started →</a>
+    <a href="#" class="btn-large btn-outline">Explore Templates</a>
+  </div>
+  <p class="hero-note">Free forever on Starter. No credit card required.</p>
+</div>
+
+<div class="preview-wrap">
+  <div class="preview-frame">
+    <div class="preview-bar">
+      <div class="pdot" style="background:#ff5f57"></div>
+      <div class="pdot" style="background:#febc2e"></div>
+      <div class="pdot" style="background:#28c840"></div>
+      <div class="preview-url">my-landing-site.dev/builder</div>
+    </div>
+    <div class="preview-body">
+      <div class="sidebar">
+        <div class="sb-item active">Pages</div>
+        <div class="sb-item">Components</div>
+        <div class="sb-item">Styles</div>
+        <div class="sb-item">Settings</div>
+        <div class="sb-item">Publish</div>
+      </div>
+      <div class="main-area">
+        <div class="stat-card"><div class="stat-label">Pages created</div><div class="stat-val">247</div><div class="stat-change">↑ 18% this month</div></div>
+        <div class="stat-card"><div class="stat-label">Templates used</div><div class="stat-val">89</div><div class="stat-change">↑ 22% this month</div></div>
+        <div class="chart-card">
+          <div class="bar" style="height:55%"></div><div class="bar" style="height:75%"></div><div class="bar hi" style="height:95%"></div><div class="bar" style="height:65%"></div><div class="bar hi" style="height:90%"></div><div class="bar" style="height:80%"></div><div class="bar hi" style="height:100%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="logos">
+  <p>Trusted by creators, startups, and agencies</p>
+  <div class="logo-row">
+    <span class="logo-item">DEV</span>
+    <span class="logo-item">Startup Weekly</span>
+    <span class="logo-item">TechCrunch</span>
+    <span class="logo-item">Product Hunt</span>
+    <span class="logo-item">Indie Hackers</span>
+    <span class="logo-item">Y Combinator</span>
+  </div>
+</div>
+
+<div class="features" id="features">
+  <div class="features-header">
+    <div class="section-badge">Features</div>
+    <h2>Everything you need to<br>launch faster</h2>
+    <p class="section-sub">Powerful tools designed to help you build stunning landing pages without any coding knowledge.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card"><div class="feat-icon">🏗️</div><div class="feat-title">Drag-and-drop editor</div><div class="feat-desc">Build any page layout with intuitive drag-and-drop interface. No coding required.</div></div>
+    <div class="feat-card"><div class="feat-icon">🎨</div><div class="feat-title">Stunning templates</div><div class="feat-desc">Choose from 50+ professionally designed templates optimized for conversions.</div></div>
+    <div class="feat-card"><div class="feat-icon">📱</div><div class="feat-title">Responsive design</div><div class="feat-desc">Every page automatically adapts to mobile, tablet, and desktop screens.</div></div>
+    <div class="feat-card"><div class="feat-icon">🔗</div><div class="feat-title">Custom domains</div><div class="feat-desc">Connect your own domain or use our free *.my-landing-site.dev subdomain.</div></div>
+    <div class="feat-card"><div class="feat-icon">📊</div><div class="feat-title">Analytics dashboard</div><div class="feat-desc">Track visitors, conversions, and engagement with built-in analytics.</div></div>
+    <div class="feat-card"><div class="feat-icon">⚡</div><div class="feat-title">Page speed optimized</div><div class="feat-desc">All pages load in under 1 second with built-in CDN and image optimization.</div></div>
+  </div>
+</div>
+
+<div class="pricing" id="pricing">
+  <div class="section-badge">Pricing</div>
+  <h2>Simple, transparent pricing</h2>
+  <p class="section-sub" style="margin:0 auto">Start building for free. Upgrade when you're ready to scale.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price">$0<span>/mo</span></div>
+      <div class="plan-desc">Perfect for individuals and small projects.</div>
+      <ul class="plan-features">
+        <li>5 pages</li>
+        <li>1 domain</li>
+        <li>50GB bandwidth</li>
+        <li>Community support</li>
+      </ul>
+      <button class="plan-btn">Get started</button>
+    </div>
+    <div class="price-card featured">
+      <div class="featured-badge">Most popular</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-price">$19<span>/mo</span></div>
+      <div class="plan-desc">For growing businesses and professional creators.</div>
+      <ul class="plan-features">
+        <li>Unlimited pages</li>
+        <li>3 custom domains</li>
+        <li>500GB bandwidth</li>
+        <li>Priority support</li>
+        <li>Advanced analytics</li>
+      </ul>
+      <button class="plan-btn">Start Pro trial</button>
+    </div>
+    <div class="price-card">
+      <div class="plan-name">Enterprise</div>
+      <div class="plan-price">Custom</div>
+      <div class="plan-desc">For agencies and companies with advanced needs.</div>
+      <ul class="plan-features">
+        <li>Unlimited everything</li>
+        <li>White-label option</li>
+        <li>Dedicated support</li>
+        <li>Team collaboration</li>
+        <li>Custom API access</li>
+      </ul>
+      <button class="plan-btn">Contact sales</button>
+    </div>
+  </div>
+</div>
+
+<div class="cta-section">
+  <div class="section-badge">Get started</div>
+  <h2>Ready to build your dream landing page?</h2>
+  <p>Join 50,000+ creators who trust my-landing-site to launch their projects.</p>
+  <a href="#" class="btn-large btn-accent">Create your free account →</a>
+</div>
+
+<footer>
+  <span>© 2025 my-landing-site. All rights reserved.</span>
+  <span>Privacy · Terms · Cookies</span>
+</footer>
+
+</body>
+</html>
